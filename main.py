@@ -5,7 +5,7 @@ def getRamPercent():
     return ps.virtual_memory().percent
 
 def getRamUsage():
-    return ps.virtual_memory().used / (1024 ** 3)  
+    return ps.virtual_memory().used / (1024 ** 3)
 
 def getDiskUsage():
     return ps.disk_usage('/').percent
@@ -14,10 +14,10 @@ def getCpuPercent():
     return ps.cpu_percent(interval=None)
 
 def updateLabels():
-    ramPercentLabel.configure(text=f"Uso de RAM: {getRamPercent()}%")
-    ramUsageLabel.configure(text=f"Uso de RAM (GB): {getRamUsage():.2f} GB")
-    diskLabel.configure(text=f"Uso de Disco: {getDiskUsage()}%")
-    cpuLabel.configure(text=f"Uso de CPU: {getCpuPercent()}%")
+    ramPercentLabel.configure(text=f"RAM Usage: {getRamPercent()}%")
+    ramUsageLabel.configure(text=f"RAM Usage (GB): {getRamUsage():.2f} GB")
+    diskLabel.configure(text=f"Disk Usage: {getDiskUsage()}%")
+    cpuLabel.configure(text=f"CPU Usage: {getCpuPercent()}%")
     app.after(1000, updateLabels)
 
 ctk.set_appearance_mode("dark")
@@ -36,25 +36,25 @@ titleLabel = ctk.CTkLabel(
 ramPercentLabel = ctk.CTkLabel(
     app,
     font=("Arial", 18),
-    text=f"Uso de RAM: {getRamPercent()}%"
+    text=f"RAM Usage: {getRamPercent()}%"
 )
 
 ramUsageLabel = ctk.CTkLabel(
     app,
     font=("Arial", 18),
-    text=f"Uso de RAM (GB): {getRamUsage():.2f} GB"
+    text=f"RAM Usage (GiB): {getRamUsage():.2f} GiB"
 )
 
 diskLabel = ctk.CTkLabel(
     app,
     font=("Arial", 18),
-    text=f"Uso de Disco: {getDiskUsage()}%"
+    text=f"Disk Usage: {getDiskUsage()}%"
 )
 
 cpuLabel = ctk.CTkLabel(
     app,
     font=("Arial", 18),
-    text=f"Uso de CPU: {getCpuPercent()}%"
+    text=f"CPU Usage: {getCpuPercent()}%"
 )
 
 titleLabel.pack(pady=20)
